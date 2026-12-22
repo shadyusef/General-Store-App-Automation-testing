@@ -1,0 +1,16 @@
+# Fills the whole shopper form (country, name, gender) without submitting.
+# Params: COUNTRY, NAME, GENDER
+appId: ${APP_ID}
+---
+- runFlow:
+    file: select_country.yaml
+    env:
+      COUNTRY: ${COUNTRY}
+- runFlow:
+    file: enter_name.yaml
+    env:
+      NAME: ${NAME}
+- runFlow:
+    file: select_gender.yaml
+    env:
+      GENDER: ${GENDER}

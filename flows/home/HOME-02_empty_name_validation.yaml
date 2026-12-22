@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "HOME-02 Empty name shows validation toast"
+tags:
+  - home
+  - smoke
+  - regression
+  - negative
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow: ../../subflows/home/submit_form.yaml
+- extendedWaitUntil:
+    visible:
+      text: ${output.home.messages.emptyName}
+    timeout: ${output.config.timeouts.toast}
+- runFlow: ../../subflows/home/assert_on_home.yaml

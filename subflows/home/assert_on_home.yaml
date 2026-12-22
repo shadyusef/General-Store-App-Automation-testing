@@ -1,0 +1,10 @@
+# Confirms the Home screen is still shown (did not navigate away).
+appId: ${APP_ID}
+---
+- assertVisible:
+    id: ${output.loc.home.screenTitle}
+    text: ${output.common.screenTitles.home}
+- assertVisible:
+    id: ${output.loc.home.letsShopButton}
+- assertNotVisible:
+    id: ${output.loc.products.productList}

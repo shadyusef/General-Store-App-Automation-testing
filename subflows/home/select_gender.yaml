@@ -1,0 +1,9 @@
+# Selects the gender radio button for ${GENDER} (must be a key in locators/home.json genderRadio).
+# Params: GENDER
+appId: ${APP_ID}
+---
+- tapOn:
+    id: ${output.loc.home.genderRadio[GENDER]}
+- assertVisible:
+    id: ${output.loc.home.genderRadio[GENDER]}
+    checked: true

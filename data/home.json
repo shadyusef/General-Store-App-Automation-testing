@@ -1,0 +1,47 @@
+{
+  "defaults": {
+    "country": "Afghanistan",
+    "nameHint": "Enter name here",
+    "gender": "Male"
+  },
+  "genderOptions": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "messages": {
+    "emptyName": "Please enter your name"
+  },
+  "validShopper": {
+    "name": "Shady",
+    "country": "Egypt",
+    "gender": "Male"
+  },
+  "femaleShopper": {
+    "name": "Mona",
+    "country": "Egypt",
+    "gender": "Female"
+  },
+  "countryToSelect": "Egypt",
+  "validShoppers": [
+    {
+      "name": "Ahmed",
+      "country": "Albania",
+      "gender": "Male"
+    },
+    {
+      "name": "Sara",
+      "country": "Egypt",
+      "gender": "Female"
+    },
+    {
+      "name": "John Smith",
+      "country": "Zimbabwe",
+      "gender": "Male"
+    }
+  ],
+  "invalidNames": {
+    "spacesOnly": "   ",
+    "numbersOnly": "12345",
+    "specialCharsOnly": "@#$%&"
+  }
+}

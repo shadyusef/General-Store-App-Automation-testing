@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "HOME-05 Country can be selected from the dropdown"
+tags:
+  - home
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/home/select_country.yaml
+    env:
+      COUNTRY: ${output.home.countryToSelect}

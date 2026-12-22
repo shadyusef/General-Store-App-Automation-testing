@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "HOME-06 Gender allows only one selection"
+tags:
+  - home
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/home/select_gender.yaml
+    env:
+      GENDER: ${output.home.genderOptions.female}
+- assertVisible:
+    id: ${output.loc.home.genderRadio[output.home.genderOptions.male]}
+    checked: false
+- runFlow:
+    file: ../../subflows/home/select_gender.yaml
+    env:
+      GENDER: ${output.home.genderOptions.male}
+- assertVisible:
+    id: ${output.loc.home.genderRadio[output.home.genderOptions.female]}
+    checked: false

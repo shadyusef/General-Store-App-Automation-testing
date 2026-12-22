@@ -1,0 +1,12 @@
+{
+  "screenTitle": "toolbar_title",
+  "countryDropdown": "spinnerCountry",
+  "countryDropdownItem": "android:id/text1",
+  "nameField": "nameField",
+  "genderGroup": "radioGender",
+  "genderRadio": {
+    "Male": "radioMale",
+    "Female": "radioFemale"
+  },
+  "letsShopButton": "btnLetsShop"
+}

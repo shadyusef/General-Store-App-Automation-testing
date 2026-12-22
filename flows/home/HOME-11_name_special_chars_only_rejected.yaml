@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "HOME-11 Name with only special characters is rejected"
+tags:
+  - home
+  - regression
+  - negative
+---
+# Expected (product owner, 2026-12-13): names made only of spaces, numbers or special
+# characters are invalid and must not open Products. Error text is not specified.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/home/assert_name_rejected.yaml
+    env:
+      NAME: ${output.home.invalidNames.specialCharsOnly}

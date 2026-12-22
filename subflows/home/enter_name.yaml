@@ -1,0 +1,9 @@
+# Clears the name field and types ${NAME}.
+# Params: NAME
+appId: ${APP_ID}
+---
+- tapOn:
+    id: ${output.loc.home.nameField}
+- eraseText
+- inputText: ${NAME}
+- hideKeyboard

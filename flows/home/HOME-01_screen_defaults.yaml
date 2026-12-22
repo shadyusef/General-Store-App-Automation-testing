@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "HOME-01 Home screen loads with default values"
+tags:
+  - home
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- assertVisible:
+    id: ${output.loc.home.screenTitle}
+    text: ${output.common.screenTitles.home}
+- assertVisible:
+    id: ${output.loc.home.countryDropdownItem}
+    text: ${output.home.defaults.country}
+- assertVisible:
+    id: ${output.loc.home.nameField}
+    text: ${output.home.defaults.nameHint}
+- assertVisible:
+    id: ${output.loc.home.genderRadio[output.home.defaults.gender]}
+    checked: true
+- assertVisible:
+    id: ${output.loc.home.letsShopButton}
+    enabled: true

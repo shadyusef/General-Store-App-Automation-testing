@@ -1,0 +1,10 @@
+# Confirms the Products screen is open.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible:
+      id: ${output.loc.products.screenTitle}
+      text: ${output.common.screenTitles.products}
+    timeout: ${output.config.timeouts.screenLoad}
+- assertVisible:
+    id: ${output.loc.products.productList}

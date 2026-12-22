@@ -1,0 +1,10 @@
+# Types ${NAME}, taps Let's Shop and checks the app stays on Home.
+# Params: NAME
+appId: ${APP_ID}
+---
+- runFlow:
+    file: enter_name.yaml
+    env:
+      NAME: ${NAME}
+- runFlow: submit_form.yaml
+- runFlow: assert_on_home.yaml

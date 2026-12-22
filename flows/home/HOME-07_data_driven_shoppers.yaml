@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "HOME-07 Data-driven - every valid shopper opens Products"
+tags:
+  - home
+  - regression
+  - data-driven
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- evalScript: ${output.row = 0}
+- repeat:
+    while:
+      true: ${output.row < output.home.validShoppers.length}
+    commands:
+      - runFlow:
+          file: ../../subflows/home/fill_form.yaml
+          env:
+            COUNTRY: ${output.home.validShoppers[output.row].country}
+            NAME: ${output.home.validShoppers[output.row].name}
+            GENDER: ${output.home.validShoppers[output.row].gender}
+      - runFlow: ../../subflows/home/submit_form.yaml
+      - runFlow: ../../subflows/home/assert_on_products.yaml
+      - tapOn:
+          id: ${output.loc.products.backButton}
+      - extendedWaitUntil:
+          visible:
+            id: ${output.loc.home.letsShopButton}
+          timeout: ${output.config.timeouts.screenLoad}
+      - evalScript: ${output.row = output.row + 1}

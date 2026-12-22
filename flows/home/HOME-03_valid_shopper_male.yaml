@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "HOME-03 Valid shopper (Male) opens Products"
+tags:
+  - home
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/home/fill_form.yaml
+    env:
+      COUNTRY: ${output.home.validShopper.country}
+      NAME: ${output.home.validShopper.name}
+      GENDER: ${output.home.validShopper.gender}
+- runFlow: ../../subflows/home/submit_form.yaml
+- runFlow: ../../subflows/home/assert_on_products.yaml

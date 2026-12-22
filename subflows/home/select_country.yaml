@@ -1,0 +1,22 @@
+# Opens the country dropdown and picks ${COUNTRY}, scrolling the list if needed.
+# Params: COUNTRY
+# visibilityPercentage: the last countries (e.g. Zimbabwe) can sit half-hidden at the very
+# bottom of the list, so waiting for 100% visible could scroll until timeout. Literal values: Maestro
+# reads these before the test data is loaded.
+appId: ${APP_ID}
+---
+- tapOn:
+    id: ${output.loc.home.countryDropdown}
+- scrollUntilVisible:
+    element:
+      text: ${COUNTRY}
+      id: ${output.loc.home.countryDropdownItem}
+    direction: DOWN
+    timeout: ${output.config.timeouts.listScroll}
+    visibilityPercentage: 50
+- tapOn:
+    text: ${COUNTRY}
+    id: ${output.loc.home.countryDropdownItem}
+- assertVisible:
+    id: ${output.loc.home.countryDropdownItem}
+    text: ${COUNTRY}
