@@ -1,0 +1,7 @@
+18:56:24.585 [ INFO] maestro.Maestro.inputText: Inputting text: 12345
+18:56:28.381 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: ${output.loc.home.letsShopButton} RUNNING
+18:56:30.968 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: ${output.loc.home.letsShopButton} COMPLETED
+18:56:49.355 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${output.common.screenTitles.home}", id: ${output.loc.home.screenTitle} is visible FAILED
+18:56:49.742 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run assert_on_home.yaml FAILED
+18:56:49.742 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "General Store", id: toolbar_title is visible
+18:56:50.136 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run ../../subflows/home/assert_name_rejected.yaml FAILED
