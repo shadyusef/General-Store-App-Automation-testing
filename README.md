@@ -51,7 +51,6 @@ from known bugs in the app.
 | `reports/<timestamp>/` | One folder per run: `index.html`, `junit.xml`, screenshots |
 | `bugs/` | Bug reports with evidence |
 | `docs/sample-report/` | Published example of the HTML report |
-| `skills/maestro-app-automation/` | Claude skill to repeat this process for another app |
 
 ## How data works
 Maestro's JavaScript can't read files, so `scripts/build-data.js` merges all JSON into
@@ -139,9 +138,9 @@ To add a shopper to E2E-03: add it to `e2e.json -> shoppers`, then copy an `E2E-
 4. Add `"<module>/*"` to `flows/config.yaml`
 
 ## Reuse this process for another app
-[`skills/maestro-app-automation/SKILL.md`](skills/maestro-app-automation/SKILL.md) is a Claude skill that repeats this
-process for another Android app on Windows: explore, plan, build and run one module at a time, with approvals. It holds
-its own copy of the three scripts. It has not been used on a second real app yet.
+The [maestro-app-automation](https://github.com/shadyusef/maestro-app-automation-skill) Claude skill repeats this process
+for another Android app on Windows: explore, plan, build and run one module at a time, with approvals. It has not been
+used on a second real app yet.
 
 ## Maestro notes
 - `swipe` coordinates must be literal values; Maestro reads them before data is loaded.
