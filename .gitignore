@@ -1,3 +1,5 @@
 .generated/
 reports/*
 !reports/.gitkeep
+# Shows unrelated Google trending searches, kept locally only
+bugs/evidence/BUG-007_recheck_*

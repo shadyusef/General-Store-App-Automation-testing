@@ -5,7 +5,7 @@ Severity and priority are suggestions from exploration. Adjust as needed.
 | ID | Title | Module | Severity | Status |
 |---|---|---|---|---|
 | [BUG-001](BUG-001.md) | Back from the purchase website returns to Home and clears form and cart | Website / Navigation | Medium | Open |
-| [BUG-002](BUG-002.md) | Terms link ignores taps and is cut off | Cart | Medium | Open |
+| [BUG-002](BUG-002.md) | Terms link does not respond to a normal tap | Cart | Medium | Open |
 | [BUG-003](BUG-003.md) | Prices formatted inconsistently | Products / Cart | Low | Open |
 | [BUG-004](BUG-004.md) | Trailing space in "LeBron Soldier 12" | Products | Low | Open |
 | [BUG-005](BUG-005.md) | Double space in "Let's  Shop" | Home | Low | Open |
