@@ -1,0 +1,37 @@
+appId: ${APP_ID}
+name: "CART-06 Removed product is not in the Cart"
+tags:
+  - cart
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow: ../../subflows/products/go_to_products.yaml
+- evalScript: ${output.cartNames = output.cartRegex.removalScenario.add}
+- evalScript: ${output.cartIdx = 0}
+- repeat:
+    while:
+      true: ${output.cartIdx < output.cartNames.length}
+    commands:
+      - runFlow:
+          file: ../../subflows/products/toggle_product.yaml
+          env:
+            PRODUCT_RE: ${output.cartNames[output.cartIdx]}
+      - evalScript: ${output.cartIdx = output.cartIdx + 1}
+- runFlow:
+    file: ../../subflows/products/toggle_product.yaml
+    env:
+      PRODUCT_RE: ${output.cartRegex.removalScenario.remove}
+- runFlow: ../../subflows/products/open_cart.yaml
+- runFlow: ../../subflows/cart/assert_on_cart.yaml
+- runFlow:
+    file: ../../subflows/cart/assert_cart_items.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.removalScenario.add.filter(n => n !== output.cartRegex.removalScenario.remove))}
+- assertNotVisible:
+    id: ${output.loc.cart.productName}
+    text: ${output.cartRegex.removalScenario.remove}
+- runFlow:
+    file: ../../subflows/cart/assert_total.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.removalScenario.add.filter(n => n !== output.cartRegex.removalScenario.remove))}
+      MODE: amount

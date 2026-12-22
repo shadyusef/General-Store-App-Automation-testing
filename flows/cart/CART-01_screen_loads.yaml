@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "CART-01 Cart screen loads"
+tags:
+  - cart
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- assertVisible:
+    id: ${output.loc.cart.backButton}
+- assertVisible:
+    id: ${output.loc.cart.productList}
+- assertVisible:
+    id: ${output.loc.cart.totalAmount}
+- assertVisible:
+    text: ${output.cartRegex.emailOptInLabel}
+- assertVisible:
+    id: ${output.loc.cart.termsLink}
+- assertVisible:
+    id: ${output.loc.cart.proceedButton}
+    text: ${output.cartRegex.proceedButtonLabel}

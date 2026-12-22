@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "CART-04 Total amount equals the sum of the prices"
+tags:
+  - cart
+  - smoke
+  - regression
+---
+# Checks the number only, so a formatting problem (BUG-003) does not hide a wrong sum.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}
+- runFlow:
+    file: ../../subflows/cart/assert_total.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}
+      MODE: amount

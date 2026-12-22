@@ -1,0 +1,14 @@
+{
+  "screenTitle": "toolbar_title",
+  "backButton": "appbar_btn_back",
+  "productList": "rvCartProductList",
+  "productName": "productName",
+  "productPrice": "productPrice",
+  "totalAmount": "totalAmountLbl",
+  "termsLink": "termsButton",
+  "proceedButton": "btnProceed",
+  "termsDialogTitle": "alertTitle",
+  "termsDialogMessage": "android:id/message",
+  "termsDialogClose": "android:id/button1",
+  "gridColumns": 2
+}

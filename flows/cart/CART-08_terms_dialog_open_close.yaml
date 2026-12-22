@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "CART-08 Terms dialog opens on long-press and closes"
+tags:
+  - cart
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- runFlow: ../../subflows/cart/open_terms.yaml
+- assertVisible:
+    id: ${output.loc.cart.termsDialogMessage}
+- tapOn:
+    id: ${output.loc.cart.termsDialogClose}
+- assertNotVisible:
+    id: ${output.loc.cart.termsDialogTitle}
+- runFlow: ../../subflows/cart/assert_on_cart.yaml

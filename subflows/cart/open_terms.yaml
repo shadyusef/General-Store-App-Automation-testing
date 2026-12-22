@@ -1,0 +1,26 @@
+# Long-presses the terms link and waits for the Terms dialog.
+# Seen on 2026-12-22: Maestro's longPressOn opens the dialog in the first test of a run but not
+# in later tests of the same run (works again when the test runs alone). So, if the dialog is not
+# open after longPressOn, fall back to a press-and-hold made with a zero-distance swipe on the
+# link's position. Maestro needs swipe coordinates as literal values at parse time; they point at
+# the link on the bottom edge of the Cart screen (bounds [53,2174][1027,2253] on a 1080x2400 screen).
+appId: ${APP_ID}
+---
+- longPressOn:
+    id: ${output.loc.cart.termsLink}
+- waitForAnimationToEnd:
+    timeout: ${output.config.timeouts.dialog}
+- repeat:
+    times: ${output.config.retries.longPress}
+    while:
+      notVisible:
+        id: ${output.loc.cart.termsDialogTitle}
+    commands:
+      - swipe:
+          start: "50%, 92%"
+          end: "50%, 92%"
+          duration: 1500
+      - waitForAnimationToEnd:
+          timeout: ${output.config.timeouts.dialog}
+- assertVisible:
+    id: ${output.loc.cart.termsDialogTitle}

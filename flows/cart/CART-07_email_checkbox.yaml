@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: "CART-07 Email opt-in checkbox can be ticked and unticked"
+tags:
+  - cart
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- assertVisible:
+    text: ${output.cartRegex.emailOptInLabel}
+    checked: false
+- tapOn:
+    text: ${output.cartRegex.emailOptInLabel}
+- assertVisible:
+    text: ${output.cartRegex.emailOptInLabel}
+    checked: true
+- tapOn:
+    text: ${output.cartRegex.emailOptInLabel}
+- assertVisible:
+    text: ${output.cartRegex.emailOptInLabel}
+    checked: false

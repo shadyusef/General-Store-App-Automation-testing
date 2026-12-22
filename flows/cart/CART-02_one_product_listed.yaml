@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "CART-02 One product is listed with its price"
+tags:
+  - cart
+  - smoke
+  - regression
+---
+# Expected price comes from the catalogue in data/products.json.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- runFlow:
+    file: ../../subflows/cart/assert_cart_items.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- assertVisible:
+    id: ${output.loc.cart.productPrice}
+    text: ${output.productsRegex.catalogue.find(p => p.name === output.cartRegex.singleProduct).price}
+    below:
+      id: ${output.loc.cart.productName}
+      text: ${output.cartRegex.singleProduct}

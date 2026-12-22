@@ -1,0 +1,23 @@
+# Checks the Cart total for the products in ${NAMES}.
+# Params: NAMES = JSON array of regex-escaped names
+#         MODE  = "amount" (the sum only, any formatting) or "format" (the agreed "$280.97" format)
+appId: ${APP_ID}
+---
+- runScript:
+    file: calc_total.js
+    env:
+      NAMES: ${NAMES}
+- runFlow:
+    when:
+      true: ${MODE === 'amount'}
+    commands:
+      - assertVisible:
+          id: ${output.loc.cart.totalAmount}
+          text: ${output.cartTotal.numberRegex}
+- runFlow:
+    when:
+      true: ${MODE === 'format'}
+    commands:
+      - assertVisible:
+          id: ${output.loc.cart.totalAmount}
+          text: ${output.cartTotal.expectedRegex}

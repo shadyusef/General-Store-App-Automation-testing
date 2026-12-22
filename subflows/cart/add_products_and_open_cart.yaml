@@ -1,0 +1,11 @@
+# From a freshly launched Home screen: opens Products, adds every product in ${NAMES}, opens the Cart.
+# Params: NAMES = JSON array of regex-escaped names, in catalogue order (the list scrolls down only)
+appId: ${APP_ID}
+---
+- runFlow: ../products/go_to_products.yaml
+- runFlow:
+    file: ../products/add_products.yaml
+    env:
+      NAMES: ${NAMES}
+- runFlow: ../products/open_cart.yaml
+- runFlow: assert_on_cart.yaml

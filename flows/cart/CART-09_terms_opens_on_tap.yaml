@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "CART-09 Terms link opens on a normal tap"
+tags:
+  - cart
+  - regression
+  - negative
+---
+# Expected: a normal tap opens the Terms dialog. Fails until BUG-002 is fixed.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- tapOn:
+    id: ${output.loc.cart.termsLink}
+- extendedWaitUntil:
+    visible:
+      id: ${output.loc.cart.termsDialogTitle}
+    timeout: ${output.config.timeouts.dialog}

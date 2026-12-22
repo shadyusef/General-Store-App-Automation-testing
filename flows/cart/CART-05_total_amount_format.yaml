@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "CART-05 Total amount uses the agreed format"
+tags:
+  - cart
+  - regression
+---
+# Agreed 2026-12-22: currency symbol, no space, 2 decimals (e.g. $280.97). Fails until BUG-003 is fixed.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}
+- runFlow:
+    file: ../../subflows/cart/assert_total.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}
+      MODE: format

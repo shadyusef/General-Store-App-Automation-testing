@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "CART-10 Terms dialog title is correct"
+tags:
+  - cart
+  - regression
+---
+# Agreed 2026-12-22: title must read as in data/cart.json terms.expectedTitle. Fails until BUG-006 is fixed.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify([output.cartRegex.singleProduct])}
+- runFlow: ../../subflows/cart/open_terms.yaml
+- assertVisible:
+    id: ${output.loc.cart.termsDialogTitle}
+    text: ${output.cartRegex.terms.expectedTitle}

@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "CART-11 Phone Back keeps the selection on Products"
+tags:
+  - cart
+  - regression
+---
+# Agreed 2026-12-22: phone Back on Cart returns to Products with the selection kept.
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}
+- back
+- runFlow: ../../subflows/home/assert_on_products.yaml
+- runFlow:
+    file: ../../subflows/products/assert_cart_counter.yaml
+    env:
+      COUNT: ${output.cartRegex.multipleProducts.length}
+- runFlow:
+    file: ../../subflows/products/assert_product_state.yaml
+    env:
+      PRODUCT_RE: ${output.cartRegex.multipleProducts[output.cartRegex.multipleProducts.length - 1]}
+      LABEL: ${output.products.labels.addedToCart}

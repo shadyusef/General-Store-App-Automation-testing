@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "CART-03 Several products are listed in the order added"
+tags:
+  - cart
+  - regression
+  - data-driven
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}
+- runFlow:
+    file: ../../subflows/cart/assert_cart_items.yaml
+    env:
+      NAMES: ${JSON.stringify(output.cartRegex.multipleProducts)}

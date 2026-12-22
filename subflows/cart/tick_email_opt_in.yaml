@@ -1,0 +1,8 @@
+# On the Cart screen: ticks the email opt-in box and checks it is ticked.
+appId: ${APP_ID}
+---
+- tapOn:
+    text: ${output.cartRegex.emailOptInLabel}
+- assertVisible:
+    text: ${output.cartRegex.emailOptInLabel}
+    checked: true

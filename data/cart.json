@@ -1,0 +1,18 @@
+{
+  "currencySymbol": "$",
+  "singleProduct": "Air Jordan 4 Retro",
+  "multipleProducts": [
+    "Air Jordan 4 Retro",
+    "Air Jordan 1 Mid SE",
+    "Converse All Star"
+  ],
+  "removalScenario": {
+    "add": ["Air Jordan 4 Retro", "Air Jordan 1 Mid SE"],
+    "remove": "Air Jordan 1 Mid SE"
+  },
+  "emailOptInLabel": "Send me e-mails on discounts related to selected products in future",
+  "proceedButtonLabel": "Visit to the website to complete purchase",
+  "terms": {
+    "expectedTitle": "Terms and Conditions"
+  }
+}

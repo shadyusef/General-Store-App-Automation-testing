@@ -1,0 +1,49 @@
+# Checks the Cart lists the products in ${NAMES}, in that order.
+# The Cart is a grid (locators/cart.json gridColumns): each item must be right of the previous one,
+# and the first item of a new row must be below the first item of the row above.
+# Small swipes bring items below the fold into view without losing the row above.
+# Params: NAMES = JSON array of regex-escaped names
+appId: ${APP_ID}
+---
+- evalScript: ${output.cartNames = JSON.parse(NAMES)}
+- evalScript: ${output.cartIdx = 0}
+- repeat:
+    while:
+      true: ${output.cartIdx < output.cartNames.length}
+    commands:
+      - repeat:
+          times: ${output.config.retries.listSwipes}
+          while:
+            notVisible:
+              id: ${output.loc.cart.productName}
+              text: ${output.cartNames[output.cartIdx]}
+          commands:
+            # Short drag inside the cart list area. Maestro needs swipe coordinates as literal
+            # values at parse time, so they can't come from the locator file.
+            - swipe:
+                start: "50%, 65%"
+                end: "50%, 45%"
+      - assertVisible:
+          id: ${output.loc.cart.productName}
+          text: ${output.cartNames[output.cartIdx]}
+      - runFlow:
+          when:
+            true: ${output.cartIdx % output.loc.cart.gridColumns !== 0}
+          commands:
+            - assertVisible:
+                id: ${output.loc.cart.productName}
+                text: ${output.cartNames[output.cartIdx]}
+                rightOf:
+                  id: ${output.loc.cart.productName}
+                  text: ${output.cartNames[output.cartIdx - 1]}
+      - runFlow:
+          when:
+            true: ${output.cartIdx >= output.loc.cart.gridColumns && output.cartIdx % output.loc.cart.gridColumns === 0}
+          commands:
+            - assertVisible:
+                id: ${output.loc.cart.productName}
+                text: ${output.cartNames[output.cartIdx]}
+                below:
+                  id: ${output.loc.cart.productName}
+                  text: ${output.cartNames[output.cartIdx - output.loc.cart.gridColumns]}
+      - evalScript: ${output.cartIdx = output.cartIdx + 1}
