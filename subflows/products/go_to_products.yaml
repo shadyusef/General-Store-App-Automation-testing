@@ -1,0 +1,14 @@
+# From a freshly launched Home screen: fills name + gender from data/products.json
+# (default country, to keep the run fast) and opens Products.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: ../home/enter_name.yaml
+    env:
+      NAME: ${output.products.shopper.name}
+- runFlow:
+    file: ../home/select_gender.yaml
+    env:
+      GENDER: ${output.products.shopper.gender}
+- runFlow: ../home/submit_form.yaml
+- runFlow: ../home/assert_on_products.yaml

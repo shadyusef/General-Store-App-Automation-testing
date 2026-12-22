@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "PROD-03 Add one product"
+tags:
+  - products
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow: ../../subflows/products/go_to_products.yaml
+- runFlow:
+    file: ../../subflows/products/toggle_product.yaml
+    env:
+      PRODUCT_RE: ${output.productsRegex.singleProduct}
+- runFlow:
+    file: ../../subflows/products/assert_product_state.yaml
+    env:
+      PRODUCT_RE: ${output.productsRegex.singleProduct}
+      LABEL: ${output.products.labels.addedToCart}
+- runFlow:
+    file: ../../subflows/products/assert_cart_counter.yaml
+    env:
+      COUNT: "1"

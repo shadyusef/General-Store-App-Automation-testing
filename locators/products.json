@@ -1,0 +1,10 @@
+{
+  "screenTitle": "toolbar_title",
+  "backButton": "appbar_btn_back",
+  "cartButton": "appbar_btn_cart",
+  "cartCounter": "counterText",
+  "productList": "rvProductList",
+  "productName": "productName",
+  "productPrice": "productPrice",
+  "addToCartButton": "productAddCart"
+}

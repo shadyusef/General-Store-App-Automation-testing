@@ -1,0 +1,10 @@
+# Checks the button label of ${PRODUCT_RE}.
+# Params: PRODUCT_RE, LABEL (output.products.labels.addToCart or .addedToCart)
+appId: ${APP_ID}
+---
+- assertVisible:
+    id: ${output.loc.products.addToCartButton}
+    text: ${LABEL}
+    below:
+      id: ${output.loc.products.productName}
+      text: ${PRODUCT_RE}

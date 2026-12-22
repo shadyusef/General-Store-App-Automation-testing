@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "PROD-02 Catalogue names and prices match the data file"
+tags:
+  - products
+  - regression
+  - data-driven
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+# Walks the list top to bottom. Expected values come from data/products.json
+# (prices with 2 decimals, names without trailing spaces, as agreed 2026-12-22).
+# Known to fail until BUG-003 (price format) and BUG-004 (trailing space) are fixed.
+- runFlow: ../../subflows/products/go_to_products.yaml
+- evalScript: ${output.row = 0}
+- repeat:
+    while:
+      true: ${output.row < output.products.catalogue.length}
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: ${output.loc.products.productPrice}
+            below:
+              id: ${output.loc.products.productName}
+              text: ${output.productsRegex.catalogue[output.row].name}
+          direction: DOWN
+          timeout: ${output.config.timeouts.listScroll}
+      - assertVisible:
+          id: ${output.loc.products.productPrice}
+          text: ${output.productsRegex.catalogue[output.row].price}
+          below:
+            id: ${output.loc.products.productName}
+            text: ${output.productsRegex.catalogue[output.row].name}
+      - evalScript: ${output.row = output.row + 1}

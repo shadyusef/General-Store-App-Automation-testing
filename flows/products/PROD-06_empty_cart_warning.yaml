@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "PROD-06 Empty cart shows a warning"
+tags:
+  - products
+  - smoke
+  - regression
+  - negative
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow: ../../subflows/products/go_to_products.yaml
+- runFlow: ../../subflows/products/open_cart.yaml
+- extendedWaitUntil:
+    visible:
+      text: ${output.productsRegex.messages.emptyCart}
+    timeout: ${output.config.timeouts.toast}
+- assertVisible:
+    id: ${output.loc.products.screenTitle}
+    text: ${output.common.screenTitles.products}

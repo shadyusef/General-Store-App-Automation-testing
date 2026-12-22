@@ -1,0 +1,31 @@
+{
+  "shopper": {
+    "name": "Shady",
+    "gender": "Male"
+  },
+  "labels": {
+    "addToCart": "ADD TO CART",
+    "addedToCart": "ADDED TO CART"
+  },
+  "messages": {
+    "emptyCart": "Please add some product at first"
+  },
+  "catalogue": [
+    { "name": "Air Jordan 4 Retro", "price": "$160.97" },
+    { "name": "Air Jordan 1 Mid SE", "price": "$120.00" },
+    { "name": "Nike Blazer Mid '77", "price": "$110.00" },
+    { "name": "Converse All Star", "price": "$55.00" },
+    { "name": "Air Jordan 9 Retro", "price": "$170.97" },
+    { "name": "Jordan 6 Rings", "price": "$165.00" },
+    { "name": "Jordan Lift Off", "price": "$115.00" },
+    { "name": "LeBron Soldier 12", "price": "$130.00" },
+    { "name": "PG 3", "price": "$110.00" },
+    { "name": "Nike SFB Jungle", "price": "$116.97" }
+  ],
+  "singleProduct": "Air Jordan 4 Retro",
+  "multipleProducts": [
+    "Air Jordan 4 Retro",
+    "Air Jordan 1 Mid SE",
+    "Converse All Star"
+  ]
+}

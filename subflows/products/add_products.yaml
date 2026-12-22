@@ -1,0 +1,15 @@
+# On the Products screen: taps Add to Cart for every product in ${NAMES}.
+# Params: NAMES = JSON array of regex-escaped names, in catalogue order (the list scrolls down only)
+appId: ${APP_ID}
+---
+- evalScript: ${output.addNames = JSON.parse(NAMES)}
+- evalScript: ${output.addIdx = 0}
+- repeat:
+    while:
+      true: ${output.addIdx < output.addNames.length}
+    commands:
+      - runFlow:
+          file: toggle_product.yaml
+          env:
+            PRODUCT_RE: ${output.addNames[output.addIdx]}
+      - evalScript: ${output.addIdx = output.addIdx + 1}

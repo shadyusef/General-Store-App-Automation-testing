@@ -1,0 +1,17 @@
+# Checks the cart counter shows ${COUNT}; when ${COUNT} is 0 the counter must be hidden.
+# Params: COUNT
+appId: ${APP_ID}
+---
+- runFlow:
+    when:
+      true: ${Number(COUNT) > 0}
+    commands:
+      - assertVisible:
+          id: ${output.loc.products.cartCounter}
+          text: ${String(COUNT)}
+- runFlow:
+    when:
+      true: ${Number(COUNT) === 0}
+    commands:
+      - assertNotVisible:
+          id: ${output.loc.products.cartCounter}

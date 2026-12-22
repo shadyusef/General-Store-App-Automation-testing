@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "PROD-10 Phone Back button returns to Home"
+tags:
+  - products
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+# Agreed 2026-12-22: phone Back on Products goes to Home. Form contents are not checked (not specified).
+- runFlow: ../../subflows/products/go_to_products.yaml
+- back
+- extendedWaitUntil:
+    visible:
+      id: ${output.loc.home.letsShopButton}
+    timeout: ${output.config.timeouts.screenLoad}
+- assertVisible:
+    id: ${output.loc.home.screenTitle}
+    text: ${output.common.screenTitles.home}

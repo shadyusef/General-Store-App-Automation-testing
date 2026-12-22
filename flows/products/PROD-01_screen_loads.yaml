@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "PROD-01 Products screen loads"
+tags:
+  - products
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow: ../../subflows/products/go_to_products.yaml
+- assertVisible:
+    id: ${output.loc.products.screenTitle}
+    text: ${output.common.screenTitles.products}
+- assertVisible:
+    id: ${output.loc.products.backButton}
+- assertVisible:
+    id: ${output.loc.products.cartButton}
+- assertVisible:
+    id: ${output.loc.products.productList}
+- runFlow:
+    file: ../../subflows/products/assert_cart_counter.yaml
+    env:
+      COUNT: "0"

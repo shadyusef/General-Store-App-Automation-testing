@@ -1,0 +1,13 @@
+# Scrolls the product list down until ${PRODUCT_RE}'s Add to Cart button is on screen.
+# Params: PRODUCT_RE (regex-escaped product name, use output.productsRegex.*)
+# Note: scrolls DOWN only, so call it in catalogue order.
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+    element:
+      id: ${output.loc.products.addToCartButton}
+      below:
+        id: ${output.loc.products.productName}
+        text: ${PRODUCT_RE}
+    direction: DOWN
+    timeout: ${output.config.timeouts.listScroll}

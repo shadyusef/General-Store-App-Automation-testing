@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "PROD-07 Cart opens when products are added"
+tags:
+  - products
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow: ../../subflows/products/go_to_products.yaml
+- runFlow:
+    file: ../../subflows/products/toggle_product.yaml
+    env:
+      PRODUCT_RE: ${output.productsRegex.singleProduct}
+- runFlow: ../../subflows/products/open_cart.yaml
+- extendedWaitUntil:
+    visible:
+      id: ${output.loc.cart.screenTitle}
+      text: ${output.common.screenTitles.cart}
+    timeout: ${output.config.timeouts.screenLoad}

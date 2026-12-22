@@ -1,0 +1,14 @@
+# Taps the Add to Cart button of ${PRODUCT_RE} (adds it, or removes it if already added).
+# The button is the nearest one below the product name, so the right card is used.
+# Params: PRODUCT_RE
+appId: ${APP_ID}
+---
+- runFlow:
+    file: scroll_to_product.yaml
+    env:
+      PRODUCT_RE: ${PRODUCT_RE}
+- tapOn:
+    id: ${output.loc.products.addToCartButton}
+    below:
+      id: ${output.loc.products.productName}
+      text: ${PRODUCT_RE}

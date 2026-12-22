@@ -1,0 +1,5 @@
+# Taps the cart icon on Products.
+appId: ${APP_ID}
+---
+- tapOn:
+    id: ${output.loc.products.cartButton}
