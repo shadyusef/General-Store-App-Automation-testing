@@ -1,0 +1,28 @@
+# One shopper from Home to a checked Cart: fills the form, adds the products, opens the Cart,
+# and checks the items and the total amount.
+# Params: COUNTRY, NAME, GENDER (raw text), NAMES = JSON array of regex-escaped product names
+appId: ${APP_ID}
+---
+- runFlow:
+    file: ../home/fill_form.yaml
+    env:
+      COUNTRY: ${COUNTRY}
+      NAME: ${NAME}
+      GENDER: ${GENDER}
+- runFlow: ../home/submit_form.yaml
+- runFlow: ../home/assert_on_products.yaml
+- runFlow:
+    file: ../products/add_products.yaml
+    env:
+      NAMES: ${NAMES}
+- runFlow: ../products/open_cart.yaml
+- runFlow: ../cart/assert_on_cart.yaml
+- runFlow:
+    file: ../cart/assert_cart_items.yaml
+    env:
+      NAMES: ${NAMES}
+- runFlow:
+    file: ../cart/assert_total.yaml
+    env:
+      NAMES: ${NAMES}
+      MODE: amount

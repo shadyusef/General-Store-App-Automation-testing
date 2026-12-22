@@ -1,0 +1,44 @@
+{
+  "happyPath": {
+    "shopper": {
+      "name": "Mona",
+      "country": "Egypt",
+      "gender": "Female"
+    },
+    "products": [
+      "Air Jordan 4 Retro",
+      "Air Jordan 1 Mid SE"
+    ],
+    "tickEmail": true
+  },
+  "changeMind": {
+    "_note": "Products are added in catalogue order (the list scrolls down only). 'remove' must be the last item of 'add' so it is still reachable after coming back from the Cart.",
+    "add": [
+      "Air Jordan 4 Retro",
+      "Air Jordan 1 Mid SE",
+      "Converse All Star"
+    ],
+    "remove": "Converse All Star",
+    "addAfter": [
+      "Jordan 6 Rings"
+    ]
+  },
+  "shopperProduct": "Air Jordan 4 Retro",
+  "shoppers": [
+    {
+      "name": "Ahmed",
+      "country": "Albania",
+      "gender": "Male"
+    },
+    {
+      "name": "Sara",
+      "country": "Egypt",
+      "gender": "Female"
+    },
+    {
+      "name": "John Smith",
+      "country": "Zimbabwe",
+      "gender": "Male"
+    }
+  ]
+}

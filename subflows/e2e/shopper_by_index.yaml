@@ -1,0 +1,14 @@
+# Runs shopper_to_cart for shopper number ${SHOPPER_INDEX} (from 0) in data/e2e.json -> shoppers,
+# with the product in e2e.json -> shopperProduct.
+# Params: SHOPPER_INDEX
+appId: ${APP_ID}
+---
+- runFlow: ../common/launch_app.yaml
+- evalScript: ${output.shopper = output.e2e.shoppers[parseInt(SHOPPER_INDEX)]}
+- runFlow:
+    file: shopper_to_cart.yaml
+    env:
+      COUNTRY: ${output.shopper.country}
+      NAME: ${output.shopper.name}
+      GENDER: ${output.shopper.gender}
+      NAMES: ${JSON.stringify([output.e2eRegex.shopperProduct])}

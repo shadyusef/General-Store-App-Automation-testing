@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "E2E-01 Happy path purchase"
+tags:
+  - e2e
+  - smoke
+  - regression
+---
+# Home (country, name, gender) -> Products (add products) -> Cart (items + total) -> email box -> website
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/e2e/shopper_to_cart.yaml
+    env:
+      COUNTRY: ${output.e2e.happyPath.shopper.country}
+      NAME: ${output.e2e.happyPath.shopper.name}
+      GENDER: ${output.e2e.happyPath.shopper.gender}
+      NAMES: ${JSON.stringify(output.e2eRegex.happyPath.products)}
+- runFlow:
+    when:
+      true: ${output.e2e.happyPath.tickEmail}
+    file: ../../subflows/cart/tick_email_opt_in.yaml
+- tapOn:
+    id: ${output.loc.cart.proceedButton}
+- runFlow: ../../subflows/website/assert_on_website.yaml

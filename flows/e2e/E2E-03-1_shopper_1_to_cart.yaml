@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "E2E-03-1 Shopper 1 from the data file reaches a checked Cart"
+tags:
+  - e2e
+  - regression
+  - data-driven
+---
+# Shopper 1 in data/e2e.json -> shoppers. One file per shopper so one failure doesn't hide the others.
+# To add a shopper: add it to e2e.json and copy this file with the next number and SHOPPER_INDEX.
+- runFlow:
+    file: ../../subflows/e2e/shopper_by_index.yaml
+    env:
+      SHOPPER_INDEX: "0"
