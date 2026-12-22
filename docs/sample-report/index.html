@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General store Results</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f6f8;color:#1d2330}
+  header{background:#1f8f4e;color:#fff;padding:24px 32px}
+  header h1{margin:0 0 6px;font-size:26px} header p{margin:0;opacity:.9;font-size:14px}
+  main{padding:24px 32px}
+  .cards{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .card{background:#fff;border-radius:8px;padding:16px 20px;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card b{display:block;font-size:28px} .card span{font-size:13px;color:#5b6475}
+  .card.ok b{color:#1f8f4e} .card.bad b{color:#c62828}
+  .filters{margin-bottom:12px} .filters button{margin-right:6px;padding:6px 12px;border:1px solid #ccd;border-radius:6px;background:#fff;cursor:pointer}
+  .filters button.on{background:#1d2330;color:#fff}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #eceef2;vertical-align:top;font-size:14px}
+  th{background:#eef0f4}
+  .badge{padding:3px 8px;border-radius:10px;font-size:12px;font-weight:600}
+  .badge.passed{background:#e3f4ea;color:#1f8f4e}.badge.failed{background:#fde7e7;color:#c62828}.badge.skipped{background:#eee;color:#666}
+  pre{white-space:pre-wrap;background:#fff6f6;border-left:3px solid #c62828;padding:8px;margin:0 0 8px;font-size:12px}
+  .shots img{height:220px;margin:4px;border:1px solid #ddd;border-radius:4px}
+  .log{font-size:12px}
+  .empty{padding:24px;background:#fff;border-radius:8px}
+  h2{font-size:18px;margin:24px 0 10px}
+  table.small{margin-bottom:8px} .num.ok{color:#1f8f4e;font-weight:600} .num.bad{color:#c62828;font-weight:600}
+  .bugs{font-size:12px;margin-top:4px;color:#8a5a00}
+  .warn{background:#fff4e0;border-left:3px solid #e69500;padding:8px 12px;font-size:14px}
+</style></head>
+<body>
+<header><h1>General store Results</h1>
+<p>Run 20261222-160535 · App com.androidsample.generalstore · Device default · Suite regression</p></header>
+<main>
+<div class="cards">
+  <div class="card"><b>40</b><span>Total</span></div>
+  <div class="card ok"><b>33</b><span>Passed</span></div>
+  <div class="card bad"><b>7</b><span>Failed</span></div>
+  <div class="card"><b>0</b><span>Skipped</span></div>
+  <div class="card"><b>83%</b><span>Pass rate</span></div>
+  <div class="card"><b>1831.0s</b><span>Duration</span></div>
+</div>
+<h2>Summary by module</h2>
+<table class="small"><thead><tr><th>Module</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Pass rate</th></tr></thead><tbody><tr><td>Home</td><td>11</td><td class="num ok">9</td><td class="num bad">2</td><td>82%</td></tr><tr><td>Products</td><td>10</td><td class="num ok">9</td><td class="num bad">1</td><td>90%</td></tr><tr><td>Cart</td><td>11</td><td class="num ok">8</td><td class="num bad">3</td><td>73%</td></tr><tr><td>Website</td><td>3</td><td class="num ok">2</td><td class="num bad">1</td><td>67%</td></tr><tr><td>End-to-end</td><td>5</td><td class="num ok">5</td><td class="num bad">0</td><td>100%</td></tr></tbody></table>
+<h2>Known bugs behind failing tests</h2>
+<table class="small"><thead><tr><th>Bug</th><th>Title</th><th>Failing tests</th></tr></thead><tbody><tr><td><a href="../../bugs/BUG-001.md" target="_blank">BUG-001</a></td><td>BUG-001: Back from the purchase website returns to Home and clears the form and cart</td><td>WEB-03</td></tr><tr><td><a href="../../bugs/BUG-002.md" target="_blank">BUG-002</a></td><td>BUG-002: Terms link does not respond to a tap and is cut off at the bottom of the Cart screen</td><td>CART-09</td></tr><tr><td><a href="../../bugs/BUG-003.md" target="_blank">BUG-003</a></td><td>BUG-003: Prices are formatted inconsistently</td><td>PROD-02, CART-05</td></tr><tr><td><a href="../../bugs/BUG-004.md" target="_blank">BUG-004</a></td><td>BUG-004: Product name &quot;LeBron Soldier 12&quot; has a trailing space</td><td>PROD-02</td></tr><tr><td><a href="../../bugs/BUG-006.md" target="_blank">BUG-006</a></td><td>BUG-006: Terms dialog shows placeholder text and a wrong title</td><td>CART-10</td></tr><tr><td><a href="../../bugs/BUG-008.md" target="_blank">BUG-008</a></td><td>BUG-008: Name made only of numbers is accepted</td><td>HOME-10</td></tr><tr><td><a href="../../bugs/BUG-009.md" target="_blank">BUG-009</a></td><td>BUG-009: Name made only of special characters is accepted</td><td>HOME-11</td></tr></tbody></table>
+
+<h2>All tests</h2>
+<div class="filters"><button class="on" data-f="all">All</button><button data-f="passed">Passed</button><button data-f="failed">Failed</button></div>
+<table><thead><tr><th>Test</th><th>Status</th><th>Time</th><th>Details</th></tr></thead><tbody>
+  <tr class="passed">
+    <td>CART-01 Cart screen loads</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>31.0s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-02 One product is listed with its price</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>35.7s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-03 Several products are listed in the order added</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>59.3s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-04 Total amount equals the sum of the prices</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>38.0s</td>
+    <td></td>
+  </tr>
+  <tr class="failed">
+    <td>CART-05 Total amount uses the agreed format<div class="bugs">Known bug: <a href="../../bugs/BUG-003.md" target="_blank">BUG-003</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>57.3s</td>
+    <td><pre>Assertion is false: &quot;\$335\.97&quot;, id: totalAmountLbl is visible</pre><div class="shots"><a href="screenshots/CART-05_1.png" target="_blank"><img src="screenshots/CART-05_1.png" alt="screenshot"></a><a href="screenshots/CART-05_2.png" target="_blank"><img src="screenshots/CART-05_2.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-06 Removed product is not in the Cart</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>41.7s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-07 Email opt-in checkbox can be ticked and unticked</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>32.7s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-08 Terms dialog opens on long-press and closes</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>45.4s</td>
+    <td></td>
+  </tr>
+  <tr class="failed">
+    <td>CART-09 Terms link opens on a normal tap<div class="bugs">Known bug: <a href="../../bugs/BUG-002.md" target="_blank">BUG-002</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>35.0s</td>
+    <td><pre>Assertion is false: id: alertTitle is visible</pre><div class="shots"><a href="screenshots/CART-09_1.png" target="_blank"><img src="screenshots/CART-09_1.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="failed">
+    <td>CART-10 Terms dialog title is correct<div class="bugs">Known bug: <a href="../../bugs/BUG-006.md" target="_blank">BUG-006</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>60.8s</td>
+    <td><pre>Assertion is false: &quot;Terms and Conditions&quot;, id: alertTitle is visible</pre><div class="shots"><a href="screenshots/CART-10_1.png" target="_blank"><img src="screenshots/CART-10_1.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="passed">
+    <td>CART-11 Phone Back keeps the selection on Products</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>38.2s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>E2E-01 Happy path purchase</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>85.5s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>E2E-02 Change your mind before buying</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>99.8s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>E2E-03-1 Shopper 1 from the data file reaches a checked Cart</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>40.2s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>E2E-03-2 Shopper 2 from the data file reaches a checked Cart</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>65.7s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>E2E-03-3 Shopper 3 from the data file reaches a checked Cart</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>142.8s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-01 Home screen loads with default values</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>6.4s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-02 Empty name shows validation toast</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>9.2s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-03 Valid shopper (Male) opens Products</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>54.5s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-04 Valid shopper (Female) opens Products</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>52.0s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-05 Country can be selected from the dropdown</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>35.3s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-06 Gender allows only one selection</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>10.8s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-07 Data-driven - every valid shopper opens Products</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>179.9s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-08 Form values are kept after returning from Products</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>54.3s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>HOME-09 Name with only spaces is rejected</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>19.5s</td>
+    <td></td>
+  </tr>
+  <tr class="failed">
+    <td>HOME-10 Name with only numbers is rejected<div class="bugs">Known bug: <a href="../../bugs/BUG-008.md" target="_blank">BUG-008</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>38.9s</td>
+    <td><pre>Assertion is false: &quot;General Store&quot;, id: toolbar_title is visible</pre><div class="shots"><a href="screenshots/HOME-10_1.png" target="_blank"><img src="screenshots/HOME-10_1.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="failed">
+    <td>HOME-11 Name with only special characters is rejected<div class="bugs">Known bug: <a href="../../bugs/BUG-009.md" target="_blank">BUG-009</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>38.9s</td>
+    <td><pre>Assertion is false: &quot;General Store&quot;, id: toolbar_title is visible</pre><div class="shots"><a href="screenshots/HOME-11_1.png" target="_blank"><img src="screenshots/HOME-11_1.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-01 Products screen loads</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>23.6s</td>
+    <td></td>
+  </tr>
+  <tr class="failed">
+    <td>PROD-02 Catalogue names and prices match the data file<div class="bugs">Known bug: <a href="../../bugs/BUG-003.md" target="_blank">BUG-003</a>, <a href="../../bugs/BUG-004.md" target="_blank">BUG-004</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>42.1s</td>
+    <td><pre>Assertion is false: &quot;\$120\.00&quot;, id: productPrice, Below &quot;Air Jordan 1 Mid SE&quot;, id: productName is visible</pre><div class="shots"><a href="screenshots/PROD-02_1.png" target="_blank"><img src="screenshots/PROD-02_1.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-03 Add one product</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>25.2s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-04 Add several products updates the counter</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>34.0s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-05 Tapping an added product removes it</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>27.9s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-06 Empty cart shows a warning</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>25.2s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-07 Cart opens when products are added</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>26.6s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-08 Last product in the list can be added</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>42.5s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-09 Selection is kept after visiting the Cart</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>31.2s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>PROD-10 Phone Back button returns to Home</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>24.5s</td>
+    <td></td>
+  </tr>
+  <tr class="passed">
+    <td>WEB-01 Purchase button opens the website screen</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>34.6s</td>
+    <td></td>
+  </tr>
+  <tr class="failed">
+    <td>WEB-03 Phone Back from the website returns to the Cart<div class="bugs">Known bug: <a href="../../bugs/BUG-001.md" target="_blank">BUG-001</a></div></td>
+    <td><span class="badge failed">FAILED</span></td>
+    <td>48.0s</td>
+    <td><pre>Assertion is false: &quot;Cart&quot;, id: toolbar_title is visible</pre><div class="shots"><a href="screenshots/WEB-03_1.png" target="_blank"><img src="screenshots/WEB-03_1.png" alt="screenshot"></a></div></td>
+  </tr>
+  <tr class="passed">
+    <td>WEB-04 Website opens with the email opt-in ticked</td>
+    <td><span class="badge passed">PASSED</span></td>
+    <td>36.8s</td>
+    <td></td>
+  </tr></tbody></table>
+
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('tbody tr').forEach(r=>r.style.display=(b.dataset.f==='all'||r.classList.contains(b.dataset.f))?'':'none');
+});
+</script>
+</body></html>
