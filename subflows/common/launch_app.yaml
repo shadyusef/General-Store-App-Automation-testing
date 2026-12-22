@@ -1,0 +1,13 @@
+# Loads test data + locators, then starts the app from a clean state on the Home screen.
+# Every test flow calls this first.
+appId: ${APP_ID}
+---
+- runScript: ../../.generated/testdata.js
+- launchApp:
+    appId: ${output.config.appId}
+    clearState: true
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: ${output.loc.home.letsShopButton}
+    timeout: ${output.config.timeouts.screenLoad}

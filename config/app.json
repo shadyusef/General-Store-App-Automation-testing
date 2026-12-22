@@ -1,0 +1,32 @@
+{
+  "appId": "com.androidsample.generalstore",
+  "deviceId": "",
+  "reportTitle": "General store Results",
+  "timeouts": {
+    "screenLoad": 10000,
+    "toast": 4000,
+    "listScroll": 180000,
+    "dialog": 4000,
+    "webLoad": 15000
+  },
+  "retries": {
+    "longPress": 3,
+    "listSwipes": 10
+  },
+  "modules": {
+    "HOME": "Home",
+    "PROD": "Products",
+    "CART": "Cart",
+    "WEB": "Website",
+    "E2E": "End-to-end"
+  },
+  "suites": [
+    "regression",
+    "smoke",
+    "home",
+    "products",
+    "cart",
+    "website",
+    "e2e"
+  ]
+}

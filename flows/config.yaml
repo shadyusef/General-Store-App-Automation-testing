@@ -1,0 +1,7 @@
+# Maestro workspace config. Each module adds its folder here when it is built.
+flows:
+  - "home/*"
+  - "products/*"
+  - "cart/*"
+  - "website/*"
+  - "e2e/*"
