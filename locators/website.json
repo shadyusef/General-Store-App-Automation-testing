@@ -1,0 +1,5 @@
+{
+  "_note": "The web screen is a plain WebView with no ids and no app toolbar (explored 2026-12-22). It is recognised by the app's root view being present while the native toolbar title is gone.",
+  "appRoot": "action_bar_root",
+  "nativeToolbarTitle": "toolbar_title"
+}

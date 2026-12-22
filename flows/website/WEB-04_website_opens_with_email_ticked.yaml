@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "WEB-04 Website opens with the email opt-in ticked"
+tags:
+  - website
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/website/go_to_website.yaml
+    env:
+      TICK_EMAIL: "true"
+- runFlow: ../../subflows/website/assert_on_website.yaml

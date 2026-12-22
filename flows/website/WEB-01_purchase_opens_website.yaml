@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "WEB-01 Purchase button opens the website screen"
+tags:
+  - website
+  - smoke
+  - regression
+---
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/website/go_to_website.yaml
+    env:
+      TICK_EMAIL: "false"
+- runFlow: ../../subflows/website/assert_on_website.yaml

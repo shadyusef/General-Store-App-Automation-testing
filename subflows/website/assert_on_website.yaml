@@ -1,0 +1,12 @@
+# Confirms the in-app web screen is shown: the Cart is gone, the app is still in front
+# (its root view is present, so it did not crash), and there is no native toolbar.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    notVisible:
+      id: ${output.loc.cart.proceedButton}
+    timeout: ${output.config.timeouts.webLoad}
+- assertVisible:
+    id: ${output.loc.website.appRoot}
+- assertNotVisible:
+    id: ${output.loc.website.nativeToolbarTitle}

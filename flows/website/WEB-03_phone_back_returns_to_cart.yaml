@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "WEB-03 Phone Back from the website returns to the Cart"
+tags:
+  - website
+  - regression
+---
+# Expected (BUG-001, confirmed as a bug 2026-12-13): Back returns to the Cart with the products kept.
+# Fails until BUG-001 is fixed (today the app jumps to Home and resets the form).
+- runFlow: ../../subflows/common/launch_app.yaml
+- runFlow:
+    file: ../../subflows/website/go_to_website.yaml
+    env:
+      TICK_EMAIL: "false"
+- runFlow: ../../subflows/website/assert_on_website.yaml
+- back
+- runFlow: ../../subflows/cart/assert_on_cart.yaml
+- runFlow:
+    file: ../../subflows/cart/assert_cart_items.yaml
+    env:
+      NAMES: ${JSON.stringify(output.websiteRegex.products)}

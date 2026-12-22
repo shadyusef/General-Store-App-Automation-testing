@@ -1,0 +1,15 @@
+# From a freshly launched Home screen: adds the products in data/website.json, opens the Cart,
+# optionally ticks the email opt-in, and taps "Visit to the website to complete purchase".
+# Params: TICK_EMAIL = "true" or "false"
+appId: ${APP_ID}
+---
+- runFlow:
+    file: ../cart/add_products_and_open_cart.yaml
+    env:
+      NAMES: ${JSON.stringify(output.websiteRegex.products)}
+- runFlow:
+    when:
+      true: ${TICK_EMAIL === 'true'}
+    file: ../cart/tick_email_opt_in.yaml
+- tapOn:
+    id: ${output.loc.cart.proceedButton}
